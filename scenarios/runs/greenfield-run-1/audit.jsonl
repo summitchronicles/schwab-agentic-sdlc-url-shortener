@@ -1,0 +1,31 @@
+{"timestamp":"2026-07-29T12:47:26.569Z","runId":"greenfield-run-1","type":"run_started","detail":{"scenario":"greenfield-url-shortener"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"requirements","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"design","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"impl-api","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"impl-storage","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"impl-analytics","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"testing","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"documentation","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"release","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"requirements","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"requirements","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"design","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.570Z","runId":"greenfield-run-1","nodeId":"design","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.571Z","runId":"greenfield-run-1","nodeId":"impl-api","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.584Z","runId":"greenfield-run-1","nodeId":"impl-storage","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.584Z","runId":"greenfield-run-1","nodeId":"impl-analytics","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.585Z","runId":"greenfield-run-1","nodeId":"impl-storage","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.603Z","runId":"greenfield-run-1","nodeId":"impl-api","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.603Z","runId":"greenfield-run-1","nodeId":"impl-analytics","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:26.603Z","runId":"greenfield-run-1","nodeId":"testing","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:27.165Z","runId":"greenfield-run-1","nodeId":"testing","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:27.165Z","runId":"greenfield-run-1","nodeId":"documentation","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:27.166Z","runId":"greenfield-run-1","nodeId":"documentation","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:27.166Z","runId":"greenfield-run-1","nodeId":"release","type":"node_policy_check","detail":{"results":[{"pass":true,"category":"security","name":"no-hardcoded-secrets"},{"pass":true,"category":"compliance","name":"api-docs-present"},{"pass":true,"category":"change-control","name":"tests-passed-before-release"}]}}
+{"timestamp":"2026-07-29T12:47:27.166Z","runId":"greenfield-run-1","nodeId":"release","type":"node_approval_requested","detail":{"summary":"Release greenfield URL shortener v1.0.0. Test suite: Tests  35 passed (35). Security & compliance gates passed."}}
+{"timestamp":"2026-07-29T12:47:27.167Z","runId":"greenfield-run-1","type":"run_blocked","detail":{"status":"awaiting_approval","metrics":{"totalNodes":8,"succeeded":7,"failed":0,"rolledBack":0,"totalRetries":0,"mttrMs":null,"successRate":1,"retryFrequency":0,"rollbackFrequency":0,"startedAt":"2026-07-29T12:47:26.569Z"}}}
+{"timestamp":"2026-07-29T12:47:34.719Z","runId":"greenfield-run-1","nodeId":"release","type":"node_approval_resolved","detail":{"decision":"approved","approver":"Sunith Kumar (Engineering Lead)","comment":"Tests green, security/compliance gates clean, ship it"}}
+{"timestamp":"2026-07-29T12:47:35.003Z","runId":"greenfield-run-1","nodeId":"release","type":"node_policy_check","detail":{"results":[{"pass":true,"category":"security","name":"no-hardcoded-secrets"},{"pass":true,"category":"compliance","name":"api-docs-present"},{"pass":true,"category":"change-control","name":"tests-passed-before-release"}]}}
+{"timestamp":"2026-07-29T12:47:35.003Z","runId":"greenfield-run-1","nodeId":"release","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:35.004Z","runId":"greenfield-run-1","nodeId":"release","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:47:35.004Z","runId":"greenfield-run-1","type":"run_completed","detail":{"status":"completed","metrics":{"totalNodes":8,"succeeded":8,"failed":0,"rolledBack":0,"totalRetries":0,"mttrMs":null,"successRate":1,"retryFrequency":0,"rollbackFrequency":0,"startedAt":"2026-07-29T12:47:26.569Z","finishedAt":"2026-07-29T12:47:35.004Z","endToEndLatencyMs":8435}}}

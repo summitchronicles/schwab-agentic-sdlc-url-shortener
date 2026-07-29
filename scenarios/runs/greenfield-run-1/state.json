@@ -1,0 +1,261 @@
+{
+  "runId": "greenfield-run-1",
+  "scenario": "greenfield-url-shortener",
+  "status": "completed",
+  "context": {
+    "runId": "greenfield-run-1",
+    "scenario": "greenfield-url-shortener",
+    "createdAt": "2026-07-29T12:47:26.569Z",
+    "requirement": {
+      "title": "Build a URL shortener service from scratch",
+      "rawRequest": "Build a URL shortener service from scratch with core APIs, analytics, and reliability features."
+    },
+    "artifacts": {
+      "requirements": {
+        "title": "Build a URL shortener service from scratch",
+        "rawRequest": "Build a URL shortener service from scratch with core APIs, analytics, and reliability features.",
+        "normalized": "Provide an HTTP API that (1) creates a short code for a long URL, optionally with a caller-supplied alias and expiry, (2) redirects a short code to its long URL, (3) reports usage analytics per code, and (4) does all of this with input validation, rate limiting, and safe error handling suitable for a public-facing prototype.",
+        "ambiguities": [
+          "\"core APIs\" does not enumerate an exact endpoint list.",
+          "\"analytics\" does not specify depth (aggregate counts vs. time-series vs. referrer/geo breakdowns).",
+          "\"reliability features\" does not specify which of rate limiting, retries, persistence, or HA are in scope.",
+          "No persistence backend is named (in-memory vs. a real database)."
+        ],
+        "assumptions": [
+          "Core APIs = create-short-URL, redirect, per-code analytics, health check.",
+          "Analytics = total hit count + last-accessed timestamp; time-series/geo breakdowns are out of scope for v1.",
+          "Reliability = input validation, collision-safe code generation, per-IP rate limiting, link expiry, structured error responses.",
+          "Storage is in-memory behind an interface for this prototype; swapping in Postgres/Redis is a follow-up (see docs/testing-and-tradeoffs.md).",
+          "Custom aliases are added as a reasonable extension of \"core APIs\" even though not explicitly requested."
+        ],
+        "outOfScope": [
+          "Authentication/authorization",
+          "Multi-region deployment",
+          "Admin/moderation UI",
+          "Click geo/referrer analytics"
+        ]
+      },
+      "design": {
+        "adrPath": "docs/adr/ADR-001-greenfield-architecture.md"
+      },
+      "impl-storage": {
+        "checked": [
+          "create",
+          "getByCode",
+          "recordHit"
+        ]
+      },
+      "impl-api": {
+        "checked": [
+          "GET /health",
+          "POST /api/shorten"
+        ]
+      },
+      "impl-analytics": {
+        "checked": [
+          "GET /api/analytics/:code reflects redirect hits"
+        ]
+      },
+      "testing": {
+        "exitCode": 0,
+        "summary": "Tests  35 passed (35)"
+      },
+      "documentation": {
+        "path": "docs/api-reference-greenfield.md"
+      },
+      "release": {
+        "released": true,
+        "version": "1.0.0"
+      }
+    },
+    "decisions": [
+      {
+        "timestamp": "2026-07-29T12:47:26.570Z",
+        "nodeId": "requirements",
+        "decision": "Proceed with 4 assumed core endpoints and in-memory storage for v1",
+        "rationale": "The raw request is directional, not a spec; documented assumptions let implementation start without blocking on a round-trip, while keeping the gap visible for review."
+      },
+      {
+        "timestamp": "2026-07-29T12:47:26.570Z",
+        "nodeId": "design",
+        "decision": "Random 7-char base62 codes over sequential IDs",
+        "rationale": "Prevents enumeration of the entire URL table"
+      },
+      {
+        "timestamp": "2026-07-29T12:47:26.570Z",
+        "nodeId": "design",
+        "decision": "Storage behind an interface, in-memory for v1",
+        "rationale": "Defers the persistence decision without blocking delivery"
+      }
+    ],
+    "approvals": {
+      "release": {
+        "nodeId": "release",
+        "status": "approved",
+        "requestedAt": "2026-07-29T12:47:27.166Z",
+        "summary": "Release greenfield URL shortener v1.0.0. Test suite: Tests  35 passed (35). Security & compliance gates passed.",
+        "resolvedAt": "2026-07-29T12:47:34.719Z",
+        "approver": "Sunith Kumar (Engineering Lead)",
+        "comment": "Tests green, security/compliance gates clean, ship it"
+      }
+    }
+  },
+  "nodes": {
+    "requirements": {
+      "id": "requirements",
+      "name": "Interpret intent & normalize requirements",
+      "phase": "requirements",
+      "dependsOn": [],
+      "entryGateDefined": false,
+      "exitGateDefined": false
+    },
+    "design": {
+      "id": "design",
+      "name": "Architecture & design decisions",
+      "phase": "design",
+      "dependsOn": [
+        "requirements"
+      ],
+      "entryGateDefined": false,
+      "exitGateDefined": false
+    },
+    "impl-api": {
+      "id": "impl-api",
+      "name": "Implement & smoke-test API layer",
+      "phase": "implementation",
+      "dependsOn": [
+        "design"
+      ],
+      "parallelGroup": "implementation",
+      "entryGateDefined": false,
+      "exitGateDefined": false
+    },
+    "impl-storage": {
+      "id": "impl-storage",
+      "name": "Implement & smoke-test storage layer",
+      "phase": "implementation",
+      "dependsOn": [
+        "design"
+      ],
+      "parallelGroup": "implementation",
+      "entryGateDefined": false,
+      "exitGateDefined": false
+    },
+    "impl-analytics": {
+      "id": "impl-analytics",
+      "name": "Implement & smoke-test analytics endpoint",
+      "phase": "implementation",
+      "dependsOn": [
+        "design"
+      ],
+      "parallelGroup": "implementation",
+      "entryGateDefined": false,
+      "exitGateDefined": false
+    },
+    "testing": {
+      "id": "testing",
+      "name": "Run full automated test suite",
+      "phase": "testing",
+      "dependsOn": [
+        "impl-api",
+        "impl-storage",
+        "impl-analytics"
+      ],
+      "entryGateDefined": false,
+      "exitGateDefined": true
+    },
+    "documentation": {
+      "id": "documentation",
+      "name": "Generate API reference documentation",
+      "phase": "documentation",
+      "dependsOn": [
+        "testing"
+      ],
+      "entryGateDefined": false,
+      "exitGateDefined": false
+    },
+    "release": {
+      "id": "release",
+      "name": "Release readiness & sign-off",
+      "phase": "release",
+      "dependsOn": [
+        "documentation"
+      ],
+      "requiresApproval": true,
+      "entryGateDefined": false,
+      "exitGateDefined": false
+    }
+  },
+  "nodeStates": {
+    "requirements": {
+      "id": "requirements",
+      "status": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-07-29T12:47:26.570Z",
+      "finishedAt": "2026-07-29T12:47:26.570Z"
+    },
+    "design": {
+      "id": "design",
+      "status": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-07-29T12:47:26.570Z",
+      "finishedAt": "2026-07-29T12:47:26.570Z"
+    },
+    "impl-api": {
+      "id": "impl-api",
+      "status": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-07-29T12:47:26.571Z",
+      "finishedAt": "2026-07-29T12:47:26.603Z"
+    },
+    "impl-storage": {
+      "id": "impl-storage",
+      "status": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-07-29T12:47:26.584Z",
+      "finishedAt": "2026-07-29T12:47:26.585Z"
+    },
+    "impl-analytics": {
+      "id": "impl-analytics",
+      "status": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-07-29T12:47:26.584Z",
+      "finishedAt": "2026-07-29T12:47:26.603Z"
+    },
+    "testing": {
+      "id": "testing",
+      "status": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-07-29T12:47:26.603Z",
+      "finishedAt": "2026-07-29T12:47:27.165Z"
+    },
+    "documentation": {
+      "id": "documentation",
+      "status": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-07-29T12:47:27.165Z",
+      "finishedAt": "2026-07-29T12:47:27.166Z"
+    },
+    "release": {
+      "id": "release",
+      "status": "succeeded",
+      "attempts": 1,
+      "startedAt": "2026-07-29T12:47:27.166Z",
+      "finishedAt": "2026-07-29T12:47:35.004Z"
+    }
+  },
+  "metrics": {
+    "totalNodes": 8,
+    "succeeded": 8,
+    "failed": 0,
+    "rolledBack": 0,
+    "totalRetries": 0,
+    "mttrMs": null,
+    "successRate": 1,
+    "retryFrequency": 0,
+    "rollbackFrequency": 0,
+    "startedAt": "2026-07-29T12:47:26.569Z",
+    "finishedAt": "2026-07-29T12:47:35.004Z",
+    "endToEndLatencyMs": 8435
+  }
+}

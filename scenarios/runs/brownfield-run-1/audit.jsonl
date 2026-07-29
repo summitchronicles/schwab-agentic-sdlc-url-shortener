@@ -1,0 +1,34 @@
+{"timestamp":"2026-07-29T12:51:41.579Z","runId":"brownfield-run-1","type":"run_started","detail":{"scenario":"brownfield-batch-and-leak-fix"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"requirements","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"impact-analysis","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"fix-rate-limiter-leak","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"add-batch-endpoint","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"testing","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"documentation","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"release","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"notify-stakeholders","type":"replan_injected","detail":{"reason":"initial plan"}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"requirements","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"requirements","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"impact-analysis","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:41.580Z","runId":"brownfield-run-1","nodeId":"impact-analysis","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:41.581Z","runId":"brownfield-run-1","nodeId":"fix-rate-limiter-leak","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:41.581Z","runId":"brownfield-run-1","nodeId":"add-batch-endpoint","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:41.581Z","runId":"brownfield-run-1","nodeId":"fix-rate-limiter-leak","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:41.581Z","runId":"brownfield-run-1","nodeId":"add-batch-endpoint","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:41.581Z","runId":"brownfield-run-1","nodeId":"testing","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:42.165Z","runId":"brownfield-run-1","nodeId":"testing","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:42.165Z","runId":"brownfield-run-1","nodeId":"documentation","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:42.165Z","runId":"brownfield-run-1","nodeId":"documentation","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:42.166Z","runId":"brownfield-run-1","nodeId":"release","type":"node_policy_check","detail":{"results":[{"pass":true,"category":"security","name":"no-hardcoded-secrets"},{"pass":true,"category":"security","name":"batch-endpoint-size-bounded"},{"pass":true,"category":"compliance","name":"docs-present"},{"pass":true,"category":"change-control","name":"tests-passed-before-release"}]}}
+{"timestamp":"2026-07-29T12:51:42.166Z","runId":"brownfield-run-1","nodeId":"release","type":"node_approval_requested","detail":{"summary":"Release v1.1.0: rate-limiter leak fix + bulk shorten endpoint (cap=50). Test suite: Tests  42 passed (42)."}}
+{"timestamp":"2026-07-29T12:51:42.166Z","runId":"brownfield-run-1","type":"run_blocked","detail":{"status":"awaiting_approval","metrics":{"totalNodes":8,"succeeded":6,"failed":0,"rolledBack":0,"totalRetries":0,"mttrMs":null,"successRate":1,"retryFrequency":0,"rollbackFrequency":0,"startedAt":"2026-07-29T12:51:41.579Z"}}}
+{"timestamp":"2026-07-29T12:51:55.860Z","runId":"brownfield-run-1","nodeId":"release","type":"node_approval_resolved","detail":{"decision":"approved","approver":"Sunith Kumar (Engineering Lead)","comment":"Leak fix verified, batch cap enforced, 42/42 tests green"}}
+{"timestamp":"2026-07-29T12:51:56.112Z","runId":"brownfield-run-1","nodeId":"release","type":"node_policy_check","detail":{"results":[{"pass":true,"category":"security","name":"no-hardcoded-secrets"},{"pass":true,"category":"security","name":"batch-endpoint-size-bounded"},{"pass":true,"category":"compliance","name":"docs-present"},{"pass":true,"category":"change-control","name":"tests-passed-before-release"}]}}
+{"timestamp":"2026-07-29T12:51:56.113Z","runId":"brownfield-run-1","nodeId":"release","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:56.113Z","runId":"brownfield-run-1","nodeId":"release","type":"node_succeeded","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:56.113Z","runId":"brownfield-run-1","nodeId":"notify-stakeholders","type":"node_attempt","detail":{"attempt":1}}
+{"timestamp":"2026-07-29T12:51:56.113Z","runId":"brownfield-run-1","nodeId":"notify-stakeholders","type":"node_failed","detail":{"attempt":1,"message":"simulated webhook timeout calling notification service"}}
+{"timestamp":"2026-07-29T12:51:56.113Z","runId":"brownfield-run-1","nodeId":"notify-stakeholders","type":"node_retrying","detail":{"nextAttempt":2,"backoffMs":200}}
+{"timestamp":"2026-07-29T12:51:56.314Z","runId":"brownfield-run-1","nodeId":"notify-stakeholders","type":"node_attempt","detail":{"attempt":2}}
+{"timestamp":"2026-07-29T12:51:56.315Z","runId":"brownfield-run-1","nodeId":"notify-stakeholders","type":"node_succeeded","detail":{"attempt":2}}
+{"timestamp":"2026-07-29T12:51:56.315Z","runId":"brownfield-run-1","type":"run_completed","detail":{"status":"completed","metrics":{"totalNodes":8,"succeeded":8,"failed":0,"rolledBack":0,"totalRetries":1,"mttrMs":202,"successRate":1,"retryFrequency":0.125,"rollbackFrequency":0,"startedAt":"2026-07-29T12:51:41.579Z","finishedAt":"2026-07-29T12:51:56.315Z","endToEndLatencyMs":14736}}}
