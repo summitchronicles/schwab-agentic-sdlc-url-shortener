@@ -66,6 +66,23 @@ resilience infrastructure is actually validated (chaos/fault-injection tests, no
   dev-server-only issue — it lets a malicious website make requests to a *running local dev server*, which
   isn't part of this prototype's threat model). Left as-is rather than force-upgrading to a breaking `vitest`
   major mid-build; flagged here rather than silently ignored.
+- **The brownfield bug fix isn't visible as a git diff.** All three scenarios were run to completion — which
+  meant their `run()` functions had already patched the real source files on disk — *before* any of it was
+  committed. So `git log --follow -- packages/service/src/infra/rateLimiter.ts` shows the file appearing once,
+  already fixed, not a "leaky version, then a fix" pair of commits. The bug-fix narrative is fully evidenced —
+  `docs/brownfield/impact-analysis.md` documents what was found and why, and `scenarios/runs/brownfield-run-1/`
+  has the full audit trail of the fix actually being applied and verified — but a reviewer specifically looking
+  for "show me the diff" in git history won't find one for this change. Worth knowing before being asked.
+- **Re-running a scenario (including via `scripts/replay-all-scenarios.ts`) rewrites shared docs/changelog
+  files, not just an isolated run directory.** `scenarios/runs/<run-id>/` is properly per-run and never
+  collides. But `docs/brownfield/impact-analysis.md`, `RELEASE_NOTES.md`, and similar files are written by
+  path, not by run-id, so re-running touches them again with a fresh timestamp — and, in impact-analysis.md's
+  case, a *different* finding, because by a second run the rate-limiter fix is already in place, so the live
+  grep-check correctly reports "already has an eviction path" instead of the original "has no eviction path"
+  discovery. This was caught by actually running the replay script and diffing the result, not assumed away:
+  the two affected files were reverted afterward so the canonical discovery narrative stays intact. Anyone
+  re-running scenarios for their own testing should expect this and `git checkout` those paths afterward if a
+  clean diff matters to them.
 
 ## Trade-offs made deliberately
 
