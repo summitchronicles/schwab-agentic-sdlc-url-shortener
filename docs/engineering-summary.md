@@ -72,7 +72,7 @@ requirements stage of the scenario that touches it, or in the trade-offs doc.
 
 - 59/59 automated tests passing (`npm test`) at the final state of the repo.
 - `tsc --noEmit` clean on both packages and on `scenarios/` under strict mode (including `noUncheckedIndexedAccess`).
-- Every one of the 5 committed runs' audit logs and state snapshots inspected and cross-checked against the
+- Every one of the 4 committed runs' audit logs and state snapshots inspected and cross-checked against the
   claims in this document (test counts, MTTR value, `not_applicable` resolution) rather than asserted from memory.
 - Live smoke test of the running service (`curl` against `/health`, `/api/shorten`, the redirect, and
   `/api/analytics/:code`) performed during the greenfield build, independent of the automated test suite.

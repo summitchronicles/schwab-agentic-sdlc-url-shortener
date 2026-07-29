@@ -82,7 +82,7 @@ Every run leaves two files under `scenarios/runs/<run-id>/`:
 - `audit.jsonl` — append-only, one JSON event per line, the full timeline of gates/policy checks/attempts/
   approvals/outcomes
 
-Five runs are committed as evidence: `greenfield-run-1`, `brownfield-run-1`, `ambiguous-run-minimal`, and
+Four runs are committed as evidence: `greenfield-run-1`, `brownfield-run-1`, `ambiguous-run-minimal`, and
 `ambiguous-run-expanded` (plus their approval trail). See `docs/engineering-summary.md` for what each one
 demonstrates.
 

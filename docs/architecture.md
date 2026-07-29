@@ -112,7 +112,7 @@ Every gate check, policy result, attempt, retry, approval request/resolution, an
 to `scenarios/runs/<runId>/audit.jsonl` — one JSON object per line, append-only (never rewritten), so the trail
 can't be silently edited after the fact. `state.json` in the same directory is the current snapshot: node
 statuses, the full shared context (artifacts, decision lineage, approvals), and computed metrics. Both files
-are committed to this repo for all five recorded runs as evidence, not just described in prose.
+are committed to this repo for all four recorded runs as evidence, not just described in prose.
 
 ### Reliability metrics
 
