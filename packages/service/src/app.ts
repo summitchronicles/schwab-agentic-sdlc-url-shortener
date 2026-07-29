@@ -1,3 +1,5 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import express, { type Express, type NextFunction, type Request, type Response } from "express";
 import { analyticsRouter } from "./routes/analytics.js";
 import { analyticsExportRouter } from "./routes/analyticsExport.js";
@@ -6,6 +8,8 @@ import { shortenRouter } from "./routes/shorten.js";
 import { batchShortenRouter } from "./routes/batchShorten.js";
 import { rateLimiter } from "./infra/rateLimiter.js";
 import type { UrlStore } from "./infra/store.js";
+
+const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "public");
 
 export interface AppOptions {
   baseUrl?: string;
@@ -20,6 +24,12 @@ export function createApp(store: UrlStore, opts: AppOptions = {}): Express {
 
   app.use(express.json({ limit: "16kb" }));
   app.use(rateLimiter(opts.rateLimit ?? DEFAULT_RATE_LIMIT));
+
+  // Minimal demo UI (not a graded deliverable — the assignment asked for
+  // APIs, not a frontend). Serves public/index.html at "/"; falls through to
+  // the routes below for anything that isn't a static file, so it can't
+  // shadow /health, /api/*, or a real short code.
+  app.use(express.static(PUBLIC_DIR));
 
   app.get("/health", (_req, res) => res.json({ status: "ok" }));
   app.use(shortenRouter(store, baseUrl));

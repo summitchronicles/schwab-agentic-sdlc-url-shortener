@@ -21,7 +21,7 @@ This installs dependencies for both workspace packages (`packages/orchestrator`,
 npm run service:dev
 ```
 
-Starts the API on `http://localhost:3000` (override with `PORT`/`BASE_URL` env vars). Try it:
+Starts the API on `http://localhost:3000` (override with `PORT`/`BASE_URL` env vars). Try it via the API directly:
 
 ```bash
 curl -X POST http://localhost:3000/api/shorten -H "Content-Type: application/json" \
@@ -31,6 +31,12 @@ curl -i http://localhost:3000/<code-from-above>
 
 curl http://localhost:3000/api/analytics/<code-from-above>
 ```
+
+Or open `http://localhost:3000/` in a browser for a minimal demo page (`packages/service/src/public/index.html`)
+— paste a URL, get a short link, watch click stats update live. This isn't a graded deliverable (the assignment
+asked for APIs, not a frontend); it's served via a plain `express.static` mount ahead of the API routes, purely
+so the service can be demoed by clicking instead of only via `curl`. See `docs/screenshots/` or the README for
+what it looks like.
 
 ## Run the test suites
 

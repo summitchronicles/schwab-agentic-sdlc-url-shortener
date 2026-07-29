@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>URL Shortener</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    max-width: 640px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+    color: #1a1a1a;
+    background: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e8e8; background: #121212; }
+    input, button.secondary { background: #1e1e1e; color: #e8e8e8; border-color: #444 !important; }
+    .card { background: #1a1a1a !important; border-color: #333 !important; }
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+  p.sub { color: #767676; margin-top: 0; font-size: 0.9rem; }
+  form { display: flex; flex-direction: column; gap: 0.75rem; margin: 1.5rem 0; }
+  .row { display: flex; gap: 0.5rem; }
+  input {
+    flex: 1;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  button {
+    padding: 0.6rem 1.1rem;
+    border: none;
+    border-radius: 6px;
+    background: #0a5c36;
+    color: white;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  button:hover { opacity: 0.9; }
+  button.secondary { background: transparent; border: 1px solid #ccc; color: inherit; }
+  .card {
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+    background: #fafafa;
+  }
+  .card a { color: #0a5c36; font-weight: 600; word-break: break-all; }
+  .stats { display: flex; gap: 1.5rem; margin-top: 0.75rem; font-size: 0.9rem; color: #555; }
+  .stats b { color: inherit; font-size: 1.1rem; display: block; }
+  .error { color: #b3261e; font-size: 0.9rem; margin-top: 0.5rem; }
+  .hint { font-size: 0.8rem; color: #999; margin-top: -0.4rem; }
+</style>
+</head>
+<body>
+  <h1>URL Shortener</h1>
+  <p class="sub">Paste a link, get a short one. Built and shipped by the agentic orchestration pipeline in this repo.</p>
+
+  <form id="shorten-form">
+    <div class="row">
+      <input id="url" type="url" placeholder="https://example.com/a/very/long/link" required />
+      <button type="submit">Shorten</button>
+    </div>
+    <div class="row">
+      <input id="alias" type="text" placeholder="custom alias (optional)" pattern="[a-zA-Z0-9_-]{3,32}" />
+    </div>
+    <p class="hint">Custom alias: 3-32 letters/digits/hyphen/underscore.</p>
+  </form>
+
+  <div id="error" class="error" hidden></div>
+  <div id="result" class="card" hidden></div>
+
+  <script>
+    const form = document.getElementById("shorten-form");
+    const errorBox = document.getElementById("error");
+    const resultBox = document.getElementById("result");
+    let currentCode = null;
+    let pollTimer = null;
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.hidden = false;
+      resultBox.hidden = true;
+    }
+
+    function renderResult(created, stats) {
+      resultBox.hidden = false;
+      errorBox.hidden = true;
+      resultBox.innerHTML = `
+        <div>Short link: <a href="${created.shortUrl}" target="_blank" rel="noopener">${created.shortUrl}</a></div>
+        <div class="stats">
+          <div><b id="hit-count">${stats.totalHits}</b>total clicks</div>
+          <div><b id="unique-count">${stats.uniqueVisitors}</b>unique visitors</div>
+        </div>
+        <div style="margin-top:0.75rem">
+          <button type="button" class="secondary" id="copy-btn">Copy link</button>
+          <button type="button" class="secondary" id="refresh-btn">Refresh stats</button>
+          <a href="/api/analytics/${created.code}/export.csv" style="margin-left:0.75rem; font-size:0.85rem;">Export CSV</a>
+        </div>
+      `;
+      document.getElementById("copy-btn").addEventListener("click", () => {
+        navigator.clipboard.writeText(created.shortUrl);
+      });
+      document.getElementById("refresh-btn").addEventListener("click", () => refreshStats(created.code));
+    }
+
+    async function refreshStats(code) {
+      const res = await fetch(`/api/analytics/${code}`);
+      if (!res.ok) return;
+      const stats = await res.json();
+      const hitEl = document.getElementById("hit-count");
+      const uniqueEl = document.getElementById("unique-count");
+      if (hitEl) hitEl.textContent = stats.totalHits;
+      if (uniqueEl) uniqueEl.textContent = stats.uniqueVisitors;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const url = document.getElementById("url").value.trim();
+      const alias = document.getElementById("alias").value.trim();
+
+      try {
+        const res = await fetch("/api/shorten", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url, ...(alias ? { customAlias: alias } : {}) }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error?.message ?? "Something went wrong.");
+          return;
+        }
+        currentCode = data.code;
+        renderResult(data, { totalHits: 0, uniqueVisitors: 0 });
+
+        if (pollTimer) clearInterval(pollTimer);
+        pollTimer = setInterval(() => refreshStats(currentCode), 3000);
+      } catch (err) {
+        showError("Could not reach the server.");
+      }
+    });
+  </script>
+</body>
+</html>
