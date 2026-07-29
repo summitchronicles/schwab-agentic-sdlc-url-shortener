@@ -12,7 +12,8 @@
     "test": "npm run test --workspaces --if-present",
     "orchestrator": "npm run start --workspace packages/orchestrator --",
     "service:dev": "npm run dev --workspace packages/service",
-    "service:test": "npm run test --workspace packages/service"
+    "service:test": "npm run test --workspace packages/service",
+    "demo:replay-all": "tsx scripts/replay-all-scenarios.ts"
   },
   "devDependencies": {
     "@types/node": "^20.14.10",
