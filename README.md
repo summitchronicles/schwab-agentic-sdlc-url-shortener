@@ -1,11 +1,22 @@
-# Agentic SDLC Orchestration — URL Shortener
+# Governed Agentic Engineering — Prototype & Adoption Strategy
 
-A domain-agnostic agentic orchestration engine (`packages/orchestrator`) that actually drove the build,
-patching, testing, documentation, and release of a real URL shortener service (`packages/service`) across
-three scenarios: greenfield, brownfield, and an ambiguous request.
+Engineers are already using AI assistants, team by team, with whatever guardrails each one happens to apply on
+their own. The question this submission answers isn't "can AI write a URL shortener" — it's **what does it
+take to run AI-assisted engineering at organizational scale without losing control of it**, and I'd rather
+answer that with a validated pattern than a slide deck.
+
+So this is two things at once:
+
+1. **A working governance layer** (`packages/orchestrator`) that actually drove the build, a live bug fix, and
+   a scope decision on a real service (`packages/service`) — dependency-graph execution, human approval gates
+   on anything high-impact, bounded retry/rollback, security/compliance/change-control policy checks, and a
+   permanent audit trail, all proven in 59 automated tests and four recorded runs, not just described.
+2. **The adoption case** for standardizing on this pattern org-wide — what it would cost, how I'd sequence a
+   rollout without creating new risk, and what I'd ask leadership to sponsor.
 
 **Start here:**
 
+- [`docs/scaling-and-adoption-strategy.md`](docs/scaling-and-adoption-strategy.md) — the organizational case: why this matters at scale, the rollout plan, what it costs, what I'd ask for
 - [`docs/architecture.md`](docs/architecture.md) — components, orchestration model, control flow, key decisions
 - [`docs/setup.md`](docs/setup.md) — install, run, test, and how to execute a scenario yourself
 - [`docs/testing-and-tradeoffs.md`](docs/testing-and-tradeoffs.md) — testing approach, limitations, trade-offs

@@ -1,5 +1,15 @@
 # Final Engineering Summary
 
+## Why this matters beyond this prototype
+
+I approached this as more than a coding exercise. The question underneath "build a URL shortener with an
+agentic orchestration layer" is one I'd expect to face directly in an engineering leadership role: how do you
+let AI agents do real, multi-step engineering work without losing the ability to answer *who approved this,
+what did it check, and can we prove it* — especially at an organization where that question has regulatory
+teeth, not just an internal audit. `docs/scaling-and-adoption-strategy.md` makes that case at organizational
+altitude — the rollout sequencing, the cost, the ask. This document is the engineering-altitude complement to
+it: the plan, what got built, and the risk/validation rigor behind it.
+
 ## Plan and rationale
 
 The assignment asks for two things at once: a URL shortener, and an agentic orchestration layer that runs its
